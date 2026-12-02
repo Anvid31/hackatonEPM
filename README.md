@@ -23,6 +23,16 @@ Revisen `perfil_datos.md` antes de compartirlo con cualquier persona o servicio.
 - `salidas/` (tablas, gráficos, `dashboard_ICE.html`) también está ignorada: contiene resultados por hogar.
 - En el notebook: `USAR_SINTETICOS = False` y ajustar `RUTAS` y `MAPEO_COLUMNAS` (sección 0).
 
+## Presentación interactiva (3D)
+Un barrio 3D con los 22 hogares, contado en 7 escenas para público no técnico (three.js + Motion).
+```bash
+# Primero correr el notebook completo: genera salidas/dashboard/*.csv y salidas/aporte_nino.json
+cd presentacion && npm install && npm run build
+# Abrir salidas/presentacion/index.html con doble clic: un solo archivo, funciona sin internet
+```
+Teclas: ← → para cambiar de escena. Clic en una casa abre la ficha de ese hogar.
+Los datos se leen al compilar y solo quedan dentro del HTML en `salidas/` (ignorada por git).
+
 ## Trabajo en vivo
 - VS Code + extensión **Live Share**: el anfitrión inicia la sesión y comparte el link. `.vsls.json` excluye `data/` y `salidas/` de la sesión.
 - Notas y decisiones: bitácora compartida del equipo (link en el chat del equipo).

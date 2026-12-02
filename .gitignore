@@ -14,3 +14,7 @@ venv/
 RESUMEN.md
 diccionario-datos.pdf
 .claude/
+
+# Presentación 3D: el código va al repo; el HTML compilado (con datos) queda en salidas/
+presentacion/node_modules/
+!presentacion/index.html
