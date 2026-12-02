@@ -1,0 +1,16 @@
+# Datos de EPM: NUNCA al repositorio (T&C §13)
+data/
+salidas/
+*.csv
+*.xlsx
+*.parquet
+*.html
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+# Repo público: resultados por hogar y descripción de datos de EPM quedan locales
+RESUMEN.md
+diccionario-datos.pdf
+.claude/

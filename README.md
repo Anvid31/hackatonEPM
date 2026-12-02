@@ -1,0 +1,32 @@
+# Hackatón Innóvate Grupo EPM 2026 · Índice de Comportamiento Energético (ICE)
+
+Equipo: David Mendoza · Gallego
+
+## Puesta en marcha
+```bash
+git clone <url-del-repo> && cd hackaton-epm-ice
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+nbstripout --install          # quita las salidas del notebook en cada commit (así no se suben datos)
+jupyter lab                   # o abrir ICE_EPM_base.ipynb en VS Code
+```
+
+## Revisar los datos (local)
+```bash
+python perfil_datos.py data/     # genera perfil_datos.md: solo estructura, sin filas ni identificadores
+```
+Revisen `perfil_datos.md` antes de compartirlo con cualquier persona o servicio.
+
+## Datos (reglas de los T&C, §13)
+- Cada integrante descarga los datos del canal oficial a `data/` (carpeta ignorada por git).
+- **Los datos de EPM no se suben a ningún servicio externo**: ni a este repositorio, ni a IA en la nube, Colab, Drive o dashboards web.
+- `salidas/` (tablas, gráficos, `dashboard_ICE.html`) también está ignorada: contiene resultados por hogar.
+- En el notebook: `USAR_SINTETICOS = False` y ajustar `RUTAS` y `MAPEO_COLUMNAS` (sección 0).
+
+## Trabajo en vivo
+- VS Code + extensión **Live Share**: el anfitrión inicia la sesión y comparte el link. `.vsls.json` excluye `data/` y `salidas/` de la sesión.
+- Notas y decisiones: bitácora compartida del equipo (link en el chat del equipo).
+- Commits pequeños; `git pull` antes de empezar cada bloque.
+
+## Declaración de uso de IA
+La plantilla del notebook se preparó con ayuda de Claude (Anthropic) usando solo datos sintéticos. Ver la sección "Declaración de uso de IA" dentro del notebook.
