@@ -1,6 +1,9 @@
 # Datos de EPM: NUNCA al repositorio (T&C §13)
 data/
+datos/
+datos-reto.zip
 salidas/
+outputs/
 *.csv
 *.xlsx
 *.parquet
