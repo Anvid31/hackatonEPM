@@ -40,3 +40,12 @@ Los datos se leen al compilar y solo quedan dentro del HTML en `salidas/` (ignor
 
 ## Declaración de uso de IA
 La plantilla del notebook se preparó con ayuda de Claude (Anthropic) usando solo datos sintéticos. Ver la sección "Declaración de uso de IA" dentro del notebook.
+
+## Pipeline modular y Dashboard Interactivo (`src/` y `scripts/`)
+Con los CSV oficiales descargados localmente en `datos/` (y `portafolio.csv` en la raíz, todos ignorados por git):
+```bash
+python -m scripts.ejecutar_pipeline   # Ejecuta ETL (con deduplicación 3x), NILM híbrido, ICE, El Niño, Ridge Forecast y Recomendador
+python scripts/generar_dashboard.py   # Genera dashboard_ice_epm.html (Analista EPM + Portal Cliente)
+python scripts/generar_guia_datos.py  # Genera guia_datos_epm.html (guía pedagógica local)
+python scripts/generar_notebook.py    # Regenera notebooks/analisis_ice_epm.ipynb
+```
