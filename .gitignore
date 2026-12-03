@@ -1,19 +1,38 @@
-# Datos de EPM: NUNCA al repositorio (T&C §13)
-data/
+# Datos confidenciales y resultados derivados de usuarios (NO subir al repositorio)
 datos/
+data/
 datos-reto.zip
-salidas/
+portafolio.csv
 outputs/
-*.csv
-*.xlsx
-*.parquet
-*.html
-# Python / Jupyter
+salidas/
+presentacion/public/capturas/
+
+# Base de datos local generada (reconstruible con `python -m epm_ice.cli build`)
+*.db
+*.sqlite
+*.sqlite3
+
+# Entornos y temporales de Python
 __pycache__/
-.ipynb_checkpoints/
+*.py[cod]
 .venv/
 venv/
-# Repo público: resultados por hogar y descripción de datos de EPM quedan locales
-RESUMEN.md
-diccionario-datos.pdf
-.claude/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Frontend React/Vite y Presentación 3D
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+presentacion/node_modules/
+presentacion/dist/
+presentacion/.vite/
+
+# Reportes y dashboards HTML locales generados con datos de hogares
+exploracion_datos.html
+guia_datos_epm.html
+dashboard_ice_epm.html
+dashboard_ICE.html
