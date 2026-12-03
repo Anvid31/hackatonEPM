@@ -36,3 +36,7 @@ exploracion_datos.html
 guia_datos_epm.html
 dashboard_ice_epm.html
 dashboard_ICE.html
+video/clips/
+video/out/
+video/node_modules
+video/public/clips

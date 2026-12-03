@@ -1,0 +1,17 @@
+{
+  "name": "epm-ice-pitch-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Pitch out/pitch.mp4 --crf=18",
+    "still": "remotion still Pitch out/still.png --frame=1800"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.535",
+    "@remotion/google-fonts": "^4.0.535",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "^4.0.535"
+  }
+}
