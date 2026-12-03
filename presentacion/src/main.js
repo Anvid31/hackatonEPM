@@ -53,7 +53,7 @@ const ESCENAS = [
     html: () => `
       <span class="tiempo-pill">Bloque 2 · 0:18 – 0:55 · Voz 2</span>
       <h2>Qué usos detectamos y cómo nace el ICE</h2>
-      <p>Sin sensores adicionales, identificamos <strong>cuándo</strong> y <strong>en qué</strong> se consume energía en cada casa:</p>
+      <p>Sin sensores adicionales, estimamos <strong>cuándo</strong> y <strong>en qué tipo de uso</strong> se consume energía en cada casa:</p>
       <div class="lista-usos">
         <span class="uso-chip">Nevera / carga base</span>
         <span class="uso-chip">Ducha matutina</span>
@@ -161,9 +161,9 @@ const ESCENAS = [
       <p>Reducir <strong>15%</strong> la carga base y desplazar <strong>20%</strong> fuera de la hora punta genera un ahorro medible:</p>
       <div class="cifras">
         <div class="cifra"><b>${nino.ahorro_piloto_kwh_anio.toLocaleString('es-CO')}</b><span>kWh/año en los ${nino.hogares_piloto} hogares piloto</span></div>
-        <div class="cifra"><b>${nino.gwh_anio_escala} GWh</b><span>preservados/año a 100.000 hogares</span></div>
-        <div class="cifra"><b>${nino.mw_punta_escala} MW</b><span>evitados en hora punta (6–9 p. m.)</span></div>
-        <div class="cifra"><b>~${nino.ahorro_promedio_pct}%</b><span>ahorro promedio por hogar</span></div>
+        <div class="cifra"><b>${nino.gwh_anio_escala.toLocaleString('es-CO')} GWh</b><span>preservados/año a 100.000 hogares</span></div>
+        <div class="cifra"><b>${nino.mw_punta_escala.toLocaleString('es-CO')} MW</b><span>evitados en hora punta (6–9 p. m.)</span></div>
+        <div class="cifra"><b>~${nino.ahorro_promedio_pct.toLocaleString('es-CO')}%</b><span>ahorro promedio por hogar</span></div>
       </div>
       <h3>3 nuevos negocios propuestos</h3>
       <div class="negocios">

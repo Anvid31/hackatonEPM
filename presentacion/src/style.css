@@ -241,3 +241,6 @@ p strong { color: var(--texto); }
 }
 .etiqueta b { color: #fff; }
 .etiqueta span { color: var(--suave); margin-left: 6px; }
+
+/* Video del pitch: ocultar tiempos de bloque (no coinciden con el guion final) */
+.tiempo-pill { display: none !important; }

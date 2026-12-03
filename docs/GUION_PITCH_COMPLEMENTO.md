@@ -30,8 +30,8 @@ Material recortado de [`GUION_PITCH_3MIN.md`](GUION_PITCH_3MIN.md). Sirve para l
 ## 3. Detalle técnico recortado
 
 ### Desagregación por usos (NILM)
-- Se identifica **cuándo** y **en qué** se consume sin sensores extra, solo con el consumo horario del medidor.
-- Usos detectados: carga continua (nevera), duchas eléctricas en la mañana, lavadoras en el día, iluminación nocturna y generación solar.
+- Se estima **cuándo** y **en qué tipo de uso** se consume sin sensores extra, solo con las lecturas horarias del medidor. Es una estimación con nivel de confianza, no una medición por aparato.
+- Usos estimados: carga continua (nevera), duchas eléctricas en la mañana, lavadoras en el día, iluminación nocturna y generación solar.
 - La suma de los usos coincide con el consumo medido (error < 1e-12 kWh).
 
 ### Índice ICE (0–100)
@@ -71,7 +71,7 @@ Material recortado de [`GUION_PITCH_3MIN.md`](GUION_PITCH_3MIN.md). Sirve para l
 ## 4. Preguntas probables del jurado (respuestas cortas)
 
 - **¿Cómo saben qué aparato consume si no hay sensores?**
-  Por el patrón horario del medidor: la nevera es carga constante, la ducha es un pico corto en la mañana, la iluminación sube de noche. La suma de los usos cuadra con el consumo medido.
+  No identificamos aparatos: con una lectura por hora eso no es posible. Estimamos el tipo de uso probable con el consumo base de madrugada, el reparto por franjas horarias y señales que el medidor sí registra (energía reactiva, factor de potencia, inyección solar). Cada resultado lleva un nivel de confianza; solo el solar está confirmado, porque se mide. Validarlo con submedición es el siguiente paso.
 
 - **¿El ICE funciona con más hogares o solo con estos 22?**
   Usa umbrales normativos fijos (UPME y CREG 015), no comparaciones relativas. Se aplica igual a millones de clientes.

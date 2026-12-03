@@ -16,14 +16,14 @@ EPM entregó datos reales de **22 hogares**: el consumo de cada hora durante 18 
 
 ### 1. Descubre en qué se gasta la energía, sin poner aparatos nuevos
 
-Cada electrodoméstico deja una "huella" distinta en el medidor:
+El medidor da una lectura por hora. Con eso **no se puede ver cada aparato**, pero sí se puede **estimar** qué tipo de uso es probable, mirando cómo y cuándo gasta la casa:
 
-- La nevera gasta poquito, pero todo el día, incluso de madrugada.
-- La ducha eléctrica da un pico fuerte y corto en la mañana.
-- La lavadora y otros motores dejan una señal eléctrica distinta a la de un bombillo.
-- Los paneles solares hacen que la casa le devuelva energía a la red.
+- Lo que la casa gasta de madrugada, cuando todos duermen, suele ser la nevera y lo que queda en standby.
+- Un pico fuerte en la mañana, de tipo resistivo, probablemente es la ducha eléctrica.
+- De día, una señal de motor (energía reactiva) sugiere lavadora u otros motores.
+- Si la casa le devuelve energía a la red, tiene paneles solares. Esto sí está confirmado, porque el medidor lo mide.
 
-Leyendo esas huellas sabemos **cuándo** y **en qué** gasta cada casa. Esta técnica se llama *NILM* (desagregación de cargas no intrusiva), pero no hace falta decir el nombre en el pitch.
+Así estimamos **cuándo** y **en qué tipo de uso** gasta cada casa, con un nivel de confianza para cada resultado. Esta técnica se llama *NILM* (desagregación de cargas no intrusiva), pero no hace falta decir el nombre en el pitch.
 
 ### 2. Le pone una nota de 0 a 100 a cada casa: el ICE
 
@@ -72,9 +72,49 @@ Además, proponemos **3 negocios nuevos para EPM**:
 
 ## Si el jurado pregunta
 
-- **"¿Cómo saben qué aparato es si no hay sensores?"** → "Cada aparato deja una huella distinta en el medidor: la nevera es constante, la ducha es un pico en la mañana."
+- **"¿Cómo saben qué aparato es si no hay sensores?"** → "No identificamos aparatos: con una lectura por hora eso no es posible. Lo que hacemos es estimar. Separamos el consumo base de madrugada, repartimos el resto por franjas horarias y usamos señales que el medidor sí registra, como la energía reactiva, el factor de potencia y la inyección solar, para inferir qué tipo de carga es probable. Por eso cada resultado lleva un nivel de confianza. Solo el solar está confirmado, porque se mide. Validarlo con submedición es nuestro siguiente paso."
+- **"¿Qué tan preciso es eso?"** → "No lo hemos medido todavía, porque no hay datos de cada aparato para comparar. El siguiente paso es un piloto con submedidores en algunos hogares."
 - **"¿Sirve para más hogares?"** → "Sí. La nota se mide con reglas fijas de UPME y la CREG, no comparando entre los 22, así que funciona igual con un millón de hogares."
 - **"¿Qué tan bueno es el pronóstico?"** → "Se equivoca en promedio un 13,7 %, probado con 30 días reales."
+
+## Ficha técnica (si el jurado pide detalle)
+
+### Modelos y técnicas
+
+| Pieza | Técnica |
+|---|---|
+| Desagregación de usos | **NILM heurístico de baja frecuencia**: reparte el consumo por franjas horarias y aplica reglas físicas con umbrales fijos. No usa aprendizaje automático. |
+| ICE | **Índice compuesto ponderado** de 5 subíndices en escala 0–100: eficiencia base 25 %, gestión de punta 25 %, calidad eléctrica 20 %, salud de pago 20 %, estabilidad/solar 10 %. Clasifica en A, B, C o D. |
+| Segmentación | **K-means con k = 4** sobre 4 variables estandarizadas. Los arquetipos se nombran con reglas sobre las medianas. |
+| Pronóstico | **Regresión Ridge temporal por hogar.** Usa el consumo de ayer, el de hace 7 días, la media de los últimos 7 días, si es fin de semana y la estacionalidad del mes. |
+| Validación | **Backtest** con los últimos 30 días reales: WAPE global 13,7 %, error medio 0,65 kWh/día. El MAPE promedio es 28,8 %: sube porque en días de consumo bajo cualquier error pesa mucho en porcentaje. |
+| El Niño | **Simulación de escenarios** con cálculo determinístico: 18,28 GWh/año y 5,41 MW en hora punta a escala EPM. |
+| Recomendador | **Puntaje de propensión por reglas**: una fórmula de 0 a 100 % por producto. No es un modelo entrenado. |
+
+### Cómo se estiman los usos (NILM)
+
+1. **Carga base:** el consumo más bajo de la madrugada (percentil 10 de 1 a 4 a.m.) de cada hogar.
+2. **Reparto del resto por franja:** 5–9 a.m. ducha o cocina; 10–17 h lavado y actividad de día; 18–23 h luces y TV; 0–4 a.m. otros. La suma de las partes da exactamente el total medido.
+3. **Pistas físicas con umbrales:**
+   - Ducha: en la mañana, 0,70 kWh o más con factor de potencia de 0,94 o más (carga resistiva).
+   - Lavadora o motor: de día, 0,45 kWh o más con energía reactiva inductiva de 0,12 kVArh o más.
+   - LED o electrónica: de noche aparece energía reactiva capacitiva.
+   - Solar: hay inyección a la red. Es el único caso confirmado.
+
+Los umbrales se fijaron por criterio técnico. Todavía no se han comparado con mediciones reales de cada aparato.
+
+### Fases del proceso, en orden
+
+1. **Carga:** se leen los 5 archivos del reto (consumos, facturas, días de mora, fecha de pago, cuentas) y el portafolio de EPM.
+2. **Preparación y depuración:** se convierten las fechas y se calculan hora, día de la semana, mes, fin de semana, franja horaria y tipo de conexión. Se quitan los conceptos de factura repetidos, que venían triplicados, y se cruza la mora con los pagos. La limpieza es mínima y va dentro de este paso: no hay un tratamiento aparte de valores atípicos.
+3. **Métricas de pago** por hogar: facturas pagadas, pagos tardíos y uso de PSE.
+4. **Estimación de usos (NILM).**
+5. **Cálculo del ICE**, segmentación y detección de cambios en los últimos 30 días.
+6. **Simulación de El Niño.**
+7. **Recomendación** de productos del portafolio.
+8. **Pronóstico** y su validación con los últimos 30 días.
+9. **Estacionalidad y correlaciones.**
+10. **Guardado** en la base de datos y exportación de los resultados que lee la app.
 
 ## Quién explica qué en el pitch
 
