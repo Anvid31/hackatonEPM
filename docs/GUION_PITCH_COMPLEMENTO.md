@@ -23,7 +23,7 @@ Material recortado de [`GUION_PITCH_3MIN.md`](GUION_PITCH_3MIN.md). Sirve para l
 | Error del pronóstico diario (backtest temporal, últimos 30 días reales) | **WAPE 13,7%** | "menos del 14% de error" |
 | Coherencia de la desagregación por usos (NILM) | error **< 1e-12 kWh** | No se menciona |
 
-> **Pendiente:** el valor 4.021 kWh solo aparece en el guion; confirmar que sale del simulador antes de presentar. Los otros valores están respaldados en [`DECLARACION_IA_Y_METODOLOGIA.md`](DECLARACION_IA_Y_METODOLOGIA.md).
+> **Verificado (2026-12-02):** las cuatro cifras salen del proceso de cálculo con los datos reales (`outputs/resumen_el_nino.json` y `outputs/resumen_forecast.json`). Los valores están respaldados en [`DECLARACION_IA_Y_METODOLOGIA.md`](DECLARACION_IA_Y_METODOLOGIA.md).
 
 ---
 

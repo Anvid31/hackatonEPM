@@ -95,7 +95,7 @@
 ## 5. Pendientes antes de grabar
 
 - [x] Voz 1 = **Juan David Mendoza** (bloques 1, 3 y 5). Voz 2 = **Sebastián Gallego** (bloques 2, 4 y 6).
-- [ ] Confirmar la cifra de **4.021 kWh/año** con el simulador (ver [`GUION_PITCH_COMPLEMENTO.md`](GUION_PITCH_COMPLEMENTO.md)).
+- [x] Cifra de **4.021 kWh/año** confirmada con el simulador (2026-12-02).
 - [ ] Actualizar los tiempos de la Presentación 3D: `presentacion/src/main.js` aún tiene 7 bloques con los tiempos viejos (`0:18`, `0:55`…). Si se graba con esos textos visibles, no coinciden con el guion nuevo.
 - [ ] Decidir si se agrega el agua equivalente en Guatapé (m³) al bloque 5. Hoy no está en el guion ni en la App de esta rama.
 - [ ] Revisar que la App y la Presentación 3D corren en local con los datos finales.
