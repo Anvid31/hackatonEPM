@@ -1,9 +1,10 @@
 # Guion Maestro — Pitch 3 Minutos (Hackatón Innóvate Grupo EPM 2026)
 
-- **Duración total objetivo:** `2:45 – 2:55 min` (límite estricto: `3:00 min`).
-- **Extensión hablada:** ~385 palabras (ritmo natural, pausado y fácil de entender).
-- **Enfoque:** Lenguaje claro, cero jerga técnica innecesaria, 100% centrado en **la solución, la experiencia del cliente, el valor para EPM y el impacto ante El Niño**.
+- **Duración total objetivo:** `2:40 min` (límite estricto: `3:00 min`; quedan ~20 s de margen para cambios de pantalla y clics).
+- **Extensión hablada:** ~330 palabras (a ~140 palabras/min, ritmo pausado).
+- **Enfoque:** Lenguaje claro, cero jerga técnica, centrado en **la solución, la experiencia del cliente, el valor para EPM y el impacto ante El Niño**.
 - **Formato:** 2 voces alternadas (**Voz 1** y **Voz 2**) combinando la **Presentación 3D** con clips breves del **Aplicativo Web** en vivo.
+- **Lo que se recortó** (cifras exactas, detalle técnico, respuestas para el jurado) está en [`GUION_PITCH_COMPLEMENTO.md`](GUION_PITCH_COMPLEMENTO.md).
 
 ---
 
@@ -11,64 +12,65 @@
 
 | Bloque | Tiempo | Voz | Qué se ve en pantalla |
 | :--- | :--- | :--- | :--- |
-| **1. Apertura directa** | `0:00 – 0:18` | Voz 1 | **Presentación 3D** (Barrio real de 22 hogares) |
-| **2. Qué construimos: NILM e ICE** | `0:18 – 0:55` | Voz 2 | **Presentación 3D** (Hora punta 6–9 PM + Calificación ICE 0–100) |
-| **3. Demo: Experiencia del Cliente** | `0:55 – 1:35` | Voz 1 | **App Web** (`Login` → Hogar cliente: Resumen, Consumo, Factura y Ahorro) |
-| **4. Demo: Vista del Analista EPM** | `1:35 – 2:05` | Voz 2 | **App Web** (`Analista EPM`: Mapa, Alertas prioritarias y Pronóstico 30 días) |
-| **5. Impacto El Niño + Portafolio y Nuevos Negocios** | `2:05 – 2:40` | Voz 1 | **Presentación 3D** (El Niño) + Simulador y Ofertas en App |
-| **6. Cierre** | `2:40 – 2:55` | Voz 2 | **Presentación 3D** (Vista final limpia del barrio) |
+| **1. Apertura** | `0:00 – 0:15` | Voz 1 | **Presentación 3D** (barrio de 22 hogares) |
+| **2. Cómo funciona: usos del hogar e ICE** | `0:15 – 0:50` | Voz 2 | **Presentación 3D** (hora punta 6–9 p. m. → ICE 0–100) |
+| **3. Demo: Portal del Cliente** | `0:50 – 1:25` | Voz 1 | **App Web** (sesión ya iniciada como hogar: Resumen → Consumo → Factura → Ahorro) |
+| **4. Demo: Vista del Analista EPM** | `1:25 – 1:50` | Voz 2 | **App Web** (Analista EPM: Alertas → Pronóstico 30 días) |
+| **5. Impacto El Niño + nuevos negocios** | `1:50 – 2:25` | Voz 1 | **Presentación 3D** (El Niño) |
+| **6. Cierre** | `2:25 – 2:40` | Voz 2 | **Presentación 3D** (vista final del barrio) |
+
+> **Clave de tiempo:** dejar las dos sesiones de la App (hogar y analista) **abiertas en pestañas** antes de empezar. Hacer el login en vivo cuesta 10–15 s que no tenemos.
 
 ---
 
 ## Guion Hablado (Palabra por Palabra)
 
-### Bloque 1 · Apertura directa (`0:00 – 0:18` · ~38 palabras)
-**En pantalla:** Presentación 3D — Vista general del barrio real de 22 hogares.
+### Bloque 1 · Apertura (`0:00 – 0:15` · ~38 palabras)
+**En pantalla:** Presentación 3D — vista general del barrio.
 
-> **Voz 1:**  
-> "EPM ya cuenta con medidores inteligentes en los hogares, pero el dato solo no ahorra energía. Por eso creamos **EPM Smart Energy ICE**: una solución que convierte el consumo horario y la facturación en decisiones claras para cada familia y para EPM."
-
----
-
-### Bloque 2 · Cómo funciona: Usos del hogar e Índice ICE (`0:18 – 0:55` · ~85 palabras)
-**En pantalla:** Presentación 3D — Escena Hora Punta (6 a 9 p. m.) → transición a Escena ICE (0 a 100).
-
-> **Voz 2:**  
-> "A partir de los datos reales de los 22 hogares, logramos identificar **cuándo** y **en qué** se consume la energía sin instalar sensores adicionales: distinguimos la carga continua de la nevera, duchas eléctricas en la mañana, lavadoras en el día, iluminación nocturna e incluso paneles solares.  
-> Con esa información calculamos el **ICE, una calificación de 0 a 100 por hogar**, que evalúa cinco aspectos clave: qué tanto consume de base, cuánto concentra en hora punta de 6 a 9 de la noche, su calidad eléctrica, su puntualidad de pago y su estabilidad."
+> **Voz 1:**
+> "EPM ya tiene medidores inteligentes en los hogares, pero el dato solo no ahorra energía. Por eso creamos **EPM Smart Energy ICE**: convierte el consumo horario y la factura en decisiones claras para cada familia y para EPM."
 
 ---
 
-### Bloque 3 · Demo: Portal del Cliente (`0:55 – 1:35` · ~85 palabras)
-**En pantalla:** Aplicativo Web (`Login` → entrar como un hogar → recorrer `Resumen`, `Mi Consumo`, `Mi Factura` y `Plan de Ahorro`).
+### Bloque 2 · Cómo funciona: usos del hogar e ICE (`0:15 – 0:50` · ~78 palabras)
+**En pantalla:** Presentación 3D — escena Hora Punta (6 a 9 p. m.) → escena ICE (0 a 100).
 
-> **Voz 1:**  
-> "Para llevar esto a la práctica, creamos una plataforma donde **cada hogar ingresa con su propia cuenta** y ve únicamente su información privada.  
-> En su portal, el cliente entiende de un vistazo su calificación ICE, cómo está frente a vecinos similares, en qué horas y electrodomésticos se va su energía y por qué paga lo que paga en pesos.  
-> Además, tiene un **simulador personal** para ver cuánto dinero ahorraría al año cambiando pequeños hábitos, junto con la oferta de EPM que mejor se adapta a su hogar."
-
----
-
-### Bloque 4 · Demo: Vista del Analista EPM (`1:35 – 2:05` · ~68 palabras)
-**En pantalla:** Aplicativo Web como **Analista EPM**: `Centro de Mando` (Mapa ICE vs Consumo + Alertas prioritarias) → `Red y Pronóstico` (curva Real vs Predicho 30 días).
-
-> **Voz 2:**  
-> "Del lado de EPM, el equipo analítico tiene un panel de control con **alertas prioritarias** para detectar rápido hogares en mora, picos inusuales o problemas de energía reactiva, y consultar la ficha individual de cada cliente en un clic.  
-> También incluimos un **pronóstico diario de consumo**, validado sobre los últimos 30 días reales con menos del **14% de error**, para anticipar la demanda antes de que ocurran picos en la red."
+> **Voz 2:**
+> "Con los datos reales de 22 hogares sabemos **cuándo** y **en qué** se gasta la energía, sin instalar sensores: la nevera que nunca se apaga, la ducha eléctrica de la mañana, la lavadora, la luz de la noche y hasta los paneles solares.
+> Con eso calculamos el **ICE, una calificación de 0 a 100 por hogar**, que mide cinco cosas: consumo base, uso en hora punta de 6 a 9 de la noche, calidad eléctrica, puntualidad de pago y estabilidad."
 
 ---
 
-### Bloque 5 · Impacto ante El Niño + Portafolio y Nuevos Negocios (`2:05 – 2:40` · ~80 palabras)
-**En pantalla:** Presentación 3D — Escena de impacto El Niño → corte rápido al Simulador El Niño y Ofertas recomendadas en la App.
+### Bloque 3 · Demo: Portal del Cliente (`0:50 – 1:25` · ~65 palabras)
+**En pantalla:** App Web, pestaña del hogar ya abierta → `Resumen` → `Mi Consumo` → `Mi Factura` → `Plan de Ahorro`.
 
-> **Voz 1:**  
-> "¿Qué impacto tiene esto frente al Fenómeno de El Niño? Con nuestro simulador calculamos que reducir 15% el consumo base y mover 20% del consumo fuera de la hora punta ahorra **4,021 kilovatios hora al año** solo en estos 22 hogares. Escalado a **100,000 hogares estrato 1 a 3**, EPM preservaría **18.28 gigavatios hora al año** y evitaría **5.41 megavatios** en hora punta.  
-> Además, recomendamos automáticamente el producto ideal del portafolio actual y proponemos tres nuevos negocios: **Bono Reactiva Cero**, **Prepago Inteligente con Alerta El Niño** y **Comunidad Solar Barrial**."
+> **Voz 1:**
+> "**Cada hogar entra con su propia cuenta** y ve solo su información. De un vistazo entiende su calificación, cómo está frente a vecinos parecidos, en qué horas y aparatos se le va la energía y por qué paga lo que paga.
+> Con el **simulador** ve cuánto ahorraría al año cambiando pequeños hábitos, y qué oferta de EPM le sirve más."
 
 ---
 
-### Bloque 6 · Cierre (`2:40 – 2:55` · ~32 palabras)
-**En pantalla:** Presentación 3D — Vista final limpia del barrio.
+### Bloque 4 · Demo: Vista del Analista EPM (`1:25 – 1:50` · ~50 palabras)
+**En pantalla:** App Web, pestaña del analista ya abierta → `Centro de Mando` (alertas) → `Red y Pronóstico` (Real vs Predicho).
 
-> **Voz 2:**  
-> "Con **EPM Smart Energy ICE** presentamos un prototipo validado sobre los 22 hogares reales del piloto, con el potencial de crecer por fases junto a EPM para ayudar a las familias a ahorrar y apoyar el cuidado de nuestros embalses. ¡Muchas gracias!"
+> **Voz 2:**
+> "Del lado de EPM, el analista tiene **alertas prioritarias**: mora, picos inusuales o energía reactiva, y la ficha de cada cliente en un clic.
+> Además, un **pronóstico diario de consumo**, con menos del 14% de error en los últimos 30 días, para anticipar los picos en la red."
+
+---
+
+### Bloque 5 · Impacto ante El Niño + nuevos negocios (`1:50 – 2:25` · ~75 palabras)
+**En pantalla:** Presentación 3D — escena de impacto El Niño.
+
+> **Voz 1:**
+> "¿Y frente a El Niño? Si cada hogar baja 15% su consumo base y saca 20% de la hora punta, solo estos 22 hogares ahorran **unos 4.000 kilovatios hora al año**. Llevado a **100.000 hogares de estratos 1 a 3**, son **más de 18 gigavatios hora al año** y **5,4 megavatios menos en hora punta**.
+> Y proponemos tres negocios nuevos: **Bono Reactiva Cero**, **Prepago Inteligente con Alerta El Niño** y **Comunidad Solar Barrial**."
+
+---
+
+### Bloque 6 · Cierre (`2:25 – 2:40` · ~30 palabras)
+**En pantalla:** Presentación 3D — vista final del barrio.
+
+> **Voz 2:**
+> "**EPM Smart Energy ICE** ya funciona sobre los 22 hogares reales del piloto y puede crecer por fases con EPM: familias que ahorran y embalses que se cuidan. ¡Muchas gracias!"
